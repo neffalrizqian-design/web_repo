@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚠️ SYSTEM BREACHED ⚠️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background-color: #000;
+            color: #0f0; font-family: 'Courier Prime', monospace;
+            overflow: hidden; flex-direction: column;
+        }
+
+        /* Overlay Awal agar Audio Bisa Play */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 999;
+            display: flex; justify-content: center; align-items: center;
+            color: red; text-align: center; cursor: pointer;
+        }
+
+        #pesan {
+            text-align: center; color: #ff0000; font-size: 1.4rem;
+            text-transform: uppercase; margin: 0 15px 30px 15px;
+            text-shadow: 0 0 10px #ff0000;
+            animation: blink 0.3s step-start infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        #iconKunci {
+            font-size: 80px; color: #ffcc00;
+            filter: drop-shadow(0 0 15px #ffcc00);
+            margin-bottom: 20px;
+            animation: floatLock 1s ease-in-out infinite;
+        }
+
+        @keyframes floatLock {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); color: red; }
+        }
+
+        .keypad-container {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 10px; width: 100%; max-width: 300px; padding: 20px;
+            border: 2px solid #ff0000; border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .pin-display {
+            width: 100%; height: 50px; background-color: #111;
+            border: 2px solid #ff0000; color: #ff0000;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 2rem; letter-spacing: 10px; margin-bottom: 15px;
+        }
+
+        .key-row {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 10px; width: 100%;
+        }
+
+        .key {
+            height: 55px; border: 1px solid #ff0000; background: none;
+            color: #ff0000; font-size: 1.5rem; border-radius: 5px;
+        }
+
+        .key:active { background: #ff0000; color: #000; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startPrank()">
+        <div>
+            <h1 style="font-size: 50px;">⚠️</h1>
+            <h2>SYSTEM ERROR!<br>KLIK UNTUK MEMPERBAIKI</h2>
+        </div>
+    </div>
+
+    <audio id="alarm" loop>
+        <source src="https://www.soundboard.com/handler/Downloadaudio.ashx?id=453281" type="audio/mpeg">
+    </audio>
+
+    <div id="pesan">MAMPUSS LU HP NYA KE KUNCI PERMANEN AWOKAWOKAWOK</div>
+    <div id="iconKunci">🔒</div>
+
+    <div class="keypad-container">
+        <div style="color:red; margin-bottom:5px;">ENTER DECRYPTION PIN:</div>
+        <div class="pin-display" id="display">****</div>
+        <div class="key-row">
+            <button class="key" onclick="press('1')">1</button>
+            <button class="key" onclick="press('2')">2</button>
+            <button class="key" onclick="press('3')">3</button>
+            <button class="key" onclick="press('4')">4</button>
+            <button class="key" onclick="press('5')">5</button>
+            <button class="key" onclick="press('6')">6</button>
+            <button class="key" onclick="press('7')">7</button>
+            <button class="key" onclick="press('8')">8</button>
+            <button class="key" onclick="press('9')">9</button>
+            <button class="key" style="color:white" onclick="clearP()">CLR</button>
+            <button class="key" onclick="press('0')">0</button>
+            <button class="key" style="color:cyan" onclick="enterP()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('alarm');
+        let pin = "";
+
+        function startPrank() {
+            document.getElementById('overlay').style.display = 'none';
+            audio.play();
+            // Bikin HP getar kalau didukung (beberapa browser Android bisa)
+            if (navigator.vibrate) navigator.vibrate([500, 200, 500]);
+        }
+
+        function press(n) {
+            if(pin.length < 4) pin += n;
+            document.getElementById('display').innerText = "*".repeat(pin.length);
+        }
+
+        function clearP() {
+            pin = "";
+            document.getElementById('display').innerText = "";
+        }
+
+        function enterP() {
+            if(pin.length < 4) return;
+            alert("⚠️ WARNING: PIN SALAH!\nSistem akan menghapus seluruh data dalam 60 detik!");
+            pin = "";
+            document.getElementById('display').innerText = "";
+            // Makin sering salah, makin kencang sirinenya (kalau mau)
+            audio.playbackRate += 0.1;
+        }
+    </script>
+</body>
+</html>
